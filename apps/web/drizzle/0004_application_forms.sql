@@ -1,0 +1,1 @@
+ALTER TABLE "target" ADD COLUMN "form" jsonb;
