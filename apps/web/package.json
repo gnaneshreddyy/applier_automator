@@ -1,0 +1,40 @@
+{
+  "name": "@applier/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "vercel-build": "node scripts/migrate.ts && next build",
+    "start": "next start",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/migrate.ts",
+    "telegram:setup": "node scripts/telegram-setup.ts",
+    "telegram:dev": "node scripts/telegram-dev.ts",
+    "reset-password": "node scripts/reset-password.ts",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@applier/shared": "workspace:*",
+    "@electric-sql/pglite": "^0.6.4",
+    "better-auth": "^1.7.32",
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.5.3",
+    "pdfkit": "^0.21.0",
+    "postgres": "^4.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/pdfkit": "^0.17.7",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "tailwindcss": "^4.3.5"
+  }
+}

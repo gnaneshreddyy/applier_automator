@@ -1,0 +1,28 @@
+{
+  "name": "applier",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "configure": "node apps/web/scripts/init-env.ts",
+    "start": "node scripts/start.ts",
+    "dev": "pnpm --filter @applier/web dev",
+    "build": "pnpm --filter @applier/web build",
+    "worker": "node apps/worker/src/main.ts",
+    "telegram:setup": "pnpm --filter @applier/web telegram:setup",
+    "telegram:dev": "pnpm --filter @applier/web telegram:dev",
+    "reset-password": "pnpm --filter @applier/web reset-password",
+    "db:generate": "pnpm --filter @applier/web db:generate",
+    "db:migrate": "pnpm --filter @applier/web db:migrate",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

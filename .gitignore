@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds and caches
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+.eslintcache
+
+# Personal data: the local database, its backups, resumes and the worker's login
+.data/
+.applier/
+*.sqlite
+*.db
+*.dump
+*.pdf
+!apps/web/test/fixtures/*.pdf
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Hosting
+.vercel/
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.tmp.*
+*.bak
+
+# Editors, tools and operating systems
+.vscode/
+.idea/
+*.swp
+.claude/
+AGENTS.md
+CLAUDE.md
+.DS_Store
+Thumbs.db
+desktop.ini
