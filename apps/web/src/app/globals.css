@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+ * Colour means one thing here: it is your move. Everything the app is handling itself stays in ink and grey,
+ * so a glance at the list shows what needs you.
+ */
+:root {
+  color-scheme: light dark;
+  --page: #f3f4f6;
+  --surface: #ffffff;
+  --sunken: #e9ebef;
+  --ink: #15181f;
+  --muted: #5a6170;
+  --rule: #d9dce3;
+  --move: #b45a00;
+  --move-fill: #ffe9cc;
+  --good: #1c6b45;
+  --bad: #b3261e;
+  --action: #15181f;
+  --on-action: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101218;
+    --surface: #191c24;
+    --sunken: #232731;
+    --ink: #eceef3;
+    --muted: #a0a7b6;
+    --rule: #2f3440;
+    --move: #ffb35c;
+    --move-fill: #3d2a12;
+    --good: #6fd0a0;
+    --bad: #ff8f87;
+    --action: #eceef3;
+    --on-action: #15181f;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-app), system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-move: var(--move);
+  --color-move-fill: var(--move-fill);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+  }
+  h1 {
+    @apply text-2xl font-semibold tracking-tight text-balance;
+  }
+  h2 {
+    @apply text-base font-semibold;
+  }
+  :focus-visible {
+    outline: 2px solid var(--move);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold whitespace-nowrap disabled:opacity-60;
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .btn-quiet {
+    @apply border-rule bg-surface text-ink hover:bg-sunken inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-sm font-medium whitespace-nowrap disabled:opacity-60;
+  }
+  .input {
+    /* 16px, or iPhones zoom in when the field is tapped. */
+    @apply border-rule bg-surface placeholder:text-muted/70 block min-h-11 w-full rounded-lg border px-3 py-2.5 text-base;
+  }
+  textarea.input {
+    @apply max-h-[32rem];
+    field-sizing: content;
+  }
+  .panel {
+    @apply border-rule bg-surface rounded-xl border;
+  }
+  .link {
+    @apply font-medium underline decoration-1 underline-offset-3 hover:decoration-2;
+  }
+}
